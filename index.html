@@ -6,23 +6,25 @@
     <style>
         body {
             background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
-                             url('re.png.png'); 
-           background-size: cover;
-           background-position: center;
-           background-repeat: no-repeat;
-           background-attachment: fixed;
-           min-height: 100vh;
-           margin: 0;
-           display: flex;
-           flex-direction: column;
-           justify-content: space-between;
+                              url('re.png.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .card-container{
+        .card-container {
             display: flex;
             justify-content: center;
-            gap:20px;
-     }
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
         .card {
             background-color: rgba(255, 255, 255, 0.3);
             border: 1px solid #444444;
@@ -30,6 +32,7 @@
             padding: 20px;
             width: 280px;
         }
+
         a {
             color: #ff80bf;
             text-decoration: none;
@@ -51,10 +54,10 @@
             align-items: center;
             justify-content: center;
             animation: spin 4s linear infinite;
-            animation-play-state: paused; /* 처음에는 멈춰 있음 */
+            animation-play-state: paused;
+            z-index: 10;
         }
 
-        /* CD 가운데 구멍 */
         .cd-player::after {
             content: "";
             width: 14px;
@@ -64,7 +67,6 @@
             border: 2px solid white;
         }
 
-        /* 재생 중일 때 회전 작동 */
         .cd-player.playing {
             animation-play-state: running;
         }
@@ -78,37 +80,36 @@
 
     <div></div>
 
+    <!-- CD 버튼 & 다음곡 버튼 -->
     <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/일시정지"></div>
-    <button id="nextBtn" style="position: fixed; top: 105px; right: 32px; background: rgba(0,0,0,0.6); color: white; border: 1px solid white; border-radius: 12px; padding: 4px 10px; cursor: pointer;">⏭ 다음곡</button>
+    <button id="nextBtn" style="position: fixed; top: 105px; right: 26px; background: rgba(0,0,0,0.6); color: white; border: 1px solid white; border-radius: 12px; padding: 4px 10px; cursor: pointer; z-index: 10;">⏭ 다음곡</button>
 
-    <!-- 새로 추가: 클릭하면 돌아가는 CD 버튼 -->
-    <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/일시정지"></div>
-
-    <!-- 새로 추가: 화면 밖에 숨겨둔 유튜브 소리 전용 플레이어 -->
-    <div style="position: fixed; left: -9999px;">
+    <!-- 투명하게 숨긴 유튜브 소리 전용 플레이어 -->
+    <div style="position: fixed; top: 25px; right: 25px; width: 1px; height: 1px; opacity: 0; pointer-events: none;">
         <div id="yt-player"></div>
     </div>
 
     <div class="card-container">
+        <div class="card">
+            <h3>📢 최신 소식 보러가기</h3>
+            <p>리센느의 따끈따끈한 기사를 확인해 보세요.</p>
+            <a href="https://search.naver.com/search.naver?where=news&query=리센느" target="_blank">네이버 뉴스 바로가기 →</a>
+        </div>
 
-    <div class="card">
-        <h3>📢 최신 소식 보러가기</h3>
-        <p>리센느의 따끈따끈한 기사를 확인해 보세요.</p>
-        <a href="https://search.naver.com/search.naver?where=news&query=리센느" target="_blank">네이버 뉴스 바로가기 →</a>
-    </div>
+        <div class="card">
+            <h3>🎬 공식 유튜브 채널</h3>
+            <p>무대 영상과 비하인드 보러가기</p>
+            <a href="https://www.youtube.com/@RESCENE_official" target="_blank">유튜브 바로가기 →</a>
+        </div>
 
-    <div class="card">
-        <h3>🎬 공식 유튜브 채널</h3>
-        <p>무대 영상과 비하인드 보러가기</p>
-        <a href="https://www.youtube.com/@RESCENE_official" target="_blank">유튜브 바로가기 →</a>
-    </div>
-<div class="card">
-        <h3>🎬 공식 안원잘부 채널</h3>
-        <p>최신 안원잘부 영상 확인하기</p>
-        <a href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank">유튜브 바로가기 →</a>
+        <div class="card">
+            <h3>🎬 공식 안원잘부 채널</h3>
+            <p>최신 안원잘부 영상 확인하기</p>
+            <a href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank">유튜브 바로가기 →</a>
         </div>
     </div>
-<script src="https://www.youtube.com/iframe_api"></script>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         let player;
         let isPlaying = false;
@@ -120,7 +121,7 @@
                 videoId: 'BV4CrS9QdwU',
                 playerVars: {
                     loop: 1,
-                    playlist: 'BV4CrS9QdwU', '89hkiXe_pPo', '0zfCEEbDEv8', '1ZkN7iQHEKw', 'vD9GCMdD57c'
+                    playlist: 'BV4CrS9QdwU,89hkiXe_pPo,0zfCEEbDEv8,1ZkN7iQHEKw,vD9GCMdD57c'
                 }
             });
         }
@@ -137,5 +138,13 @@
             }
             isPlaying = !isPlaying;
         });
+
+        document.getElementById('nextBtn').addEventListener('click', function () {
+            if (!player || !player.nextVideo) return;
+            player.nextVideo();
+            document.getElementById('cdBtn').classList.add('playing');
+            isPlaying = true;
+        });
+    </script>
 </body>
 </html>
