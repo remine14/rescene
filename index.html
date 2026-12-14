@@ -48,21 +48,15 @@
             font-weight: bold;
         }
 
+        /* 오른쪽 위 CD + 다음곡 버튼 */
         .bgm-box {
             position: fixed;
             top: 20px;
             right: 20px;
             display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-            z-index: 20;
-        }
-
-        .bgm-controls {
-            display: flex;
             align-items: center;
             gap: 10px;
+            z-index: 20;
         }
 
         .cd-player {
@@ -118,12 +112,22 @@
             background: rgba(255, 128, 191, 0.85);
         }
 
-        /* 유튜브 네모 창 투명 숨김 처리 */
+        /* 오른쪽 아래 구석에 흐릿하게 배치 (유튜브 차단 방지) */
         .yt-mini {
-            width: 240px;
-            height: 135px;
-            opacity: 0.01;
-            pointer-events: none;
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            width: 200px;
+            height: 113px;
+            border-radius: 10px;
+            overflow: hidden;
+            opacity: 0.15;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+        }
+
+        .yt-mini:hover {
+            opacity: 0.9;
         }
 
         @keyframes spin {
@@ -133,25 +137,27 @@
 </head>
 <body>
 
+    <!-- 오른쪽 위 CD & 다음곡 버튼 -->
     <div class="bgm-box">
-        <div class="bgm-controls">
-            <button id="nextBtn" class="next-btn">⏭ 다음곡 (1/5)</button>
-            <div id="cdBtn" class="cd-player" title="CD 회전 / 재생 토글"></div>
-        </div>
-        <div class="yt-mini">
-            <iframe
-                id="yt-player"
-                width="240"
-                height="135"
-                src="https://www.youtube.com/embed/BV4CrS9QdwU?enablejsapi=1&rel=0"
-                frameborder="0"
-                allow="autoplay; encrypted-media"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-            </iframe>
-        </div>
+        <button id="nextBtn" class="next-btn">⏭ 다음곡 (1/5)</button>
+        <div id="cdBtn" class="cd-player" title="CD 회전 / 재생 토글"></div>
     </div>
 
+    <!-- 오른쪽 아래 구석 미니 유튜브 플레이어 -->
+    <div class="yt-mini">
+        <iframe
+            id="yt-player"
+            width="200"
+            height="113"
+            src="https://www.youtube.com/embed/BV4CrS9QdwU?enablejsapi=1&rel=0"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- 하단 카드 3개 -->
     <div class="card-container">
         <div class="card">
             <h3>📢 최신 소식 보러가기</h3>
@@ -206,3 +212,20 @@
         cdBtn.addEventListener('click', function () {
             isPlaying = !isPlaying;
             if (isPlaying) {
+                cdBtn.classList.add('playing');
+                sendCommand('playVideo');
+            } else {
+                cdBtn.classList.remove('playing');
+                sendCommand('pauseVideo');
+            }
+        });
+
+        nextBtn.addEventListener('click', function () {
+            currentIndex = (currentIndex + 1) % songs.length;
+            loadSong(currentIndex, true);
+            cdBtn.classList.add('playing');
+            isPlaying = true;
+        });
+    </script>
+</body>
+</html>
