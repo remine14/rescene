@@ -35,11 +35,60 @@
             text-decoration: none;
             font-weight: bold;
         }
+
+        .cd-player {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 12%, #222222 14%, #ff80bf 45%, #111111 100%);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 4s linear infinite;
+            animation-play-state: paused; /* 처음에는 멈춰 있음 */
+        }
+
+        /* CD 가운데 구멍 */
+        .cd-player::after {
+            content: "";
+            width: 14px;
+            height: 14px;
+            background-color: #222222;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* 재생 중일 때 회전 작동 */
+        .cd-player.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
 
     <div></div>
+
+    <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/일시정지"></div>
+    <button id="nextBtn" style="position: fixed; top: 105px; right: 32px; background: rgba(0,0,0,0.6); color: white; border: 1px solid white; border-radius: 12px; padding: 4px 10px; cursor: pointer;">⏭ 다음곡</button>
+
+    <!-- 새로 추가: 클릭하면 돌아가는 CD 버튼 -->
+    <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/일시정지"></div>
+
+    <!-- 새로 추가: 화면 밖에 숨겨둔 유튜브 소리 전용 플레이어 -->
+    <div style="position: fixed; left: -9999px;">
+        <div id="yt-player"></div>
+    </div>
+
     <div class="card-container">
 
     <div class="card">
@@ -59,6 +108,34 @@
         <a href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank">유튜브 바로가기 →</a>
         </div>
     </div>
+<script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        let isPlaying = false;
 
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                height: '1',
+                width: '1',
+                videoId: 'BV4CrS9QdwU',
+                playerVars: {
+                    loop: 1,
+                    playlist: 'BV4CrS9QdwU', '89hkiXe_pPo', '0zfCEEbDEv8', '1ZkN7iQHEKw', 'vD9GCMdD57c'
+                }
+            });
+        }
+
+        document.getElementById('cdBtn').addEventListener('click', function () {
+            if (!player || !player.playVideo) return;
+
+            if (isPlaying) {
+                player.pauseVideo();
+                this.classList.remove('playing');
+            } else {
+                player.playVideo();
+                this.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
 </body>
 </html>
