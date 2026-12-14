@@ -1,58 +1,123 @@
-<!-- 표준 유튜브 iframe 직통 연결 -->
-<div style="position: fixed; top: 25px; right: 25px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; z-index: 1;">
-    <iframe id="yt-player" width="200" height="200"
-        src="https://www.youtube.com/embed/BV4CrS9QdwU?enablejsapi=1&loop=1&playlist=BV4CrS9QdwU,89hkiXe_pPo,0zfCEEbDEv8,1ZkN7iQHEKw,vD9GCMdD57c"
-        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
-    </iframe>
-</div>
-
-<div class="card-container">
-    <div class="card">
-        <h3>📢 최신 소식 보러가기</h3>
-        <p>리센느의 따끈따끈한 기사를 확인해 보세요.</p>
-        <a href="https://search.naver.com/search.naver?where=news&query=리센느" target="_blank">네이버 뉴스 바로가기 →</a>
-    </div>
-
-    <div class="card">
-        <h3>🎬 공식 유튜브 채널</h3>
-        <p>무대 영상과 비하인드 보러가기</p>
-        <a href="https://www.youtube.com/@RESCENE_official" target="_blank">유튜브 바로가기 →</a>
-    </div>
-
-    <div class="card">
-        <h3>🎬 공식 안원잘부 채널</h3>
-        <p>최신 안원잘부 영상 확인하기</p>
-        <a href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank">유튜브 바로가기 →</a>
-    </div>
-</div>
-
-<script>
-    let isPlaying = false;
-    const ytFrame = document.getElementById('yt-player');
-
-    function sendCommand(func) {
-        ytFrame.contentWindow.postMessage(JSON.stringify({
-            event: 'command',
-            func: func,
-            args: []
-        }), '*');
-    }
-
-    document.getElementById('cdBtn').addEventListener('click', function () {
-        isPlaying = !isPlaying;
-        if (isPlaying) {
-            this.classList.add('playing');
-            sendCommand('unMute');
-            sendCommand('playVideo');
-        } else {
-            this.classList.remove('playing');
-            sendCommand('pauseVideo');
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>리센느(RESCENE) 팬 페이지</title>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                              url('re.png.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-    });
 
-    document.getElementById('nextBtn').addEventListener('click', function () {
-        sendCommand('nextVideo');
-        document.getElementById('cdBtn').classList.add('playing');
-        isPlaying = true;
-    });
-</
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            border: 1px solid #444444;
+            border-radius: 12px;
+            padding: 20px;
+            width: 280px;
+        }
+
+        a {
+            color: #ff80bf;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 오른쪽 위 CD + 다음곡 묶음 */
+        .bgm-box {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 20;
+        }
+
+        /* 빛 반사가 보여 회전이 확 티나는 CD 디자인 */
+        .cd-player {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #ff99cc 0deg,
+                #ffffff 45deg,
+                #ff66b2 90deg,
+                #222222 150deg,
+                #ff99cc 210deg,
+                #e0c3fc 260deg,
+                #222222 320deg,
+                #ff99cc 360deg
+            );
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 3s linear infinite;
+            animation-play-state: paused;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .cd-player::after {
+            content: "";
+            width: 16px;
+            height: 16px;
+            background-color: #222222;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+        }
+
+        .cd-player.playing {
+            animation-play-state: running;
+            box-shadow: 0 0 18px rgba(255, 128, 191, 0.9);
+        }
+
+        .next-btn {
+            background: rgba(0, 0, 0, 0.65);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .next-btn:hover {
+            background: rgba(255, 128, 191, 0.85);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div></div>
+
+    <!-- CD 버튼 & 다음곡 버튼 -->
+    <div class="bgm-box">
+        <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/정지"></div>
+        <button id="nextBtn" class="next-btn">
+            
