@@ -48,7 +48,6 @@
             font-weight: bold;
         }
 
-        /* 오른쪽 위 BGM 영역 */
         .bgm-box {
             position: fixed;
             top: 20px;
@@ -119,15 +118,12 @@
             background: rgba(255, 128, 191, 0.85);
         }
 
-        /* 미니 유튜브 플레이어 */
+        /* 유튜브 네모 창 투명 숨김 처리 */
         .yt-mini {
             width: 240px;
             height: 135px;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            background: #000000;
+            opacity: 0.01;
+            pointer-events: none;
         }
 
         @keyframes spin {
@@ -137,7 +133,6 @@
 </head>
 <body>
 
-    <!-- 오른쪽 위 CD + 다음곡 + 미니 유튜브 플레이어 -->
     <div class="bgm-box">
         <div class="bgm-controls">
             <button id="nextBtn" class="next-btn">⏭ 다음곡 (1/5)</button>
@@ -157,7 +152,6 @@
         </div>
     </div>
 
-    <!-- 기존 카드 3개 -->
     <div class="card-container">
         <div class="card">
             <h3>📢 최신 소식 보러가기</h3>
@@ -212,20 +206,3 @@
         cdBtn.addEventListener('click', function () {
             isPlaying = !isPlaying;
             if (isPlaying) {
-                cdBtn.classList.add('playing');
-                sendCommand('playVideo');
-            } else {
-                cdBtn.classList.remove('playing');
-                sendCommand('pauseVideo');
-            }
-        });
-
-        nextBtn.addEventListener('click', function () {
-            currentIndex = (currentIndex + 1) % songs.length;
-            loadSong(currentIndex, true);
-            cdBtn.classList.add('playing');
-            isPlaying = true;
-        });
-    </script>
-</body>
-</html>
