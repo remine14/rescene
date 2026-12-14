@@ -1,167 +1,58 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>리센느(RESCENE) 팬 페이지</title>
-    <style>
-        body {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
-                              url('re.png.png'); 
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            min-height: 100vh;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+<!-- 표준 유튜브 iframe 직통 연결 -->
+<div style="position: fixed; top: 25px; right: 25px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; z-index: 1;">
+    <iframe id="yt-player" width="200" height="200"
+        src="https://www.youtube.com/embed/BV4CrS9QdwU?enablejsapi=1&loop=1&playlist=BV4CrS9QdwU,89hkiXe_pPo,0zfCEEbDEv8,1ZkN7iQHEKw,vD9GCMdD57c"
+        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+</div>
 
-        .card-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            padding-bottom: 40px;
-        }
-
-        .card {
-            background-color: rgba(255, 255, 255, 0.3);
-            border: 1px solid #444444;
-            border-radius: 12px;
-            padding: 20px;
-            width: 280px;
-        }
-
-        a {
-            color: #ff80bf;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .cd-player {
-            position: fixed;
-            top: 25px;
-            right: 25px;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 12%, #222222 14%, #ff80bf 45%, #111111 100%);
-            border: 2px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: spin 4s linear infinite;
-            animation-play-state: paused;
-            z-index: 20;
-        }
-
-        .cd-player::after {
-            content: "";
-            width: 14px;
-            height: 14px;
-            background-color: #222222;
-            border-radius: 50%;
-            border: 2px solid white;
-        }
-
-        .cd-player.playing {
-            animation-play-state: running;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-    </style>
-</head>
-<body>
-
-    <div></div>
-
-    <!-- CD 버튼 & 다음곡 버튼 -->
-    <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/일시정지"></div>
-    <button id="nextBtn" style="position: fixed; top: 105px; right: 26px; background: rgba(0,0,0,0.6); color: white; border: 1px solid white; border-radius: 12px; padding: 4px 10px; cursor: pointer; z-index: 20;">⏭ 다음곡</button>
-
-    <!-- 크롬 차단 방지를 위해 200px 크기에 투명도 0.01로 숨긴 플레이어 -->
-    <div style="position: fixed; top: 25px; right: 25px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; z-index: 1;">
-        <div id="yt-player"></div>
+<div class="card-container">
+    <div class="card">
+        <h3>📢 최신 소식 보러가기</h3>
+        <p>리센느의 따끈따끈한 기사를 확인해 보세요.</p>
+        <a href="https://search.naver.com/search.naver?where=news&query=리센느" target="_blank">네이버 뉴스 바로가기 →</a>
     </div>
 
-    <div class="card-container">
-        <div class="card">
-            <h3>📢 최신 소식 보러가기</h3>
-            <p>리센느의 따끈따끈한 기사를 확인해 보세요.</p>
-            <a href="https://search.naver.com/search.naver?where=news&query=리센느" target="_blank">네이버 뉴스 바로가기 →</a>
-        </div>
-
-        <div class="card">
-            <h3>🎬 공식 유튜브 채널</h3>
-            <p>무대 영상과 비하인드 보러가기</p>
-            <a href="https://www.youtube.com/@RESCENE_official" target="_blank">유튜브 바로가기 →</a>
-        </div>
-
-        <div class="card">
-            <h3>🎬 공식 안원잘부 채널</h3>
-            <p>최신 안원잘부 영상 확인하기</p>
-            <a href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank">유튜브 바로가기 →</a>
-        </div>
+    <div class="card">
+        <h3>🎬 공식 유튜브 채널</h3>
+        <p>무대 영상과 비하인드 보러가기</p>
+        <a href="https://www.youtube.com/@RESCENE_official" target="_blank">유튜브 바로가기 →</a>
     </div>
 
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        let player;
-        let isPlaying = false;
+    <div class="card">
+        <h3>🎬 공식 안원잘부 채널</h3>
+        <p>최신 안원잘부 영상 확인하기</p>
+        <a href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank">유튜브 바로가기 →</a>
+    </div>
+</div>
 
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('yt-player', {
-                height: '200',
-                width: '200',
-                videoId: 'BV4CrS9QdwU',
-                playerVars: {
-                    loop: 1,
-                    playlist: 'BV4CrS9QdwU,89hkiXe_pPo,0zfCEEbDEv8,1ZkN7iQHEKw,vD9GCMdD57c'
-                },
-                events: {
-                    'onError': function(event) {
-                        alert('유튜브 재생 차단 에러 코드: ' + event.data + '\n다음 곡으로 넘어갑니다.');
-                        player.nextVideo();
-                    }
-                }
-            });
+<script>
+    let isPlaying = false;
+    const ytFrame = document.getElementById('yt-player');
+
+    function sendCommand(func) {
+        ytFrame.contentWindow.postMessage(JSON.stringify({
+            event: 'command',
+            func: func,
+            args: []
+        }), '*');
+    }
+
+    document.getElementById('cdBtn').addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+            this.classList.add('playing');
+            sendCommand('unMute');
+            sendCommand('playVideo');
+        } else {
+            this.classList.remove('playing');
+            sendCommand('pauseVideo');
         }
+    });
 
-        document.getElementById('cdBtn').addEventListener('click', function () {
-            // 1. 씨디 회전부터 먼저 전환
-            isPlaying = !isPlaying;
-            if (isPlaying) {
-                this.classList.add('playing');
-            } else {
-                this.classList.remove('playing');
-            }
-
-            // 2. 유튜브 플레이어 상태 확인
-            if (!player || typeof player.playVideo !== 'function') {
-                alert('유튜브 플레이어가 아직 로드되지 않았습니다. (광고 차단기 확인 또는 2~3초 후 다시 클릭)');
-                return;
-            }
-
-            if (isPlaying) {
-                player.unMute();
-                player.setVolume(100);
-                player.playVideo();
-            } else {
-                player.pauseVideo();
-            }
-        });
-
-        document.getElementById('nextBtn').addEventListener('click', function () {
-            if (!player || typeof player.nextVideo !== 'function') return;
-            player.nextVideo();
-            document.getElementById('cdBtn').classList.add('playing');
-            isPlaying = true;
-        });
-    </script>
-</body>
-</html>
+    document.getElementById('nextBtn').addEventListener('click', function () {
+        sendCommand('nextVideo');
+        document.getElementById('cdBtn').classList.add('playing');
+        isPlaying = true;
+    });
+</
