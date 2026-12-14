@@ -55,7 +55,7 @@
             justify-content: center;
             animation: spin 4s linear infinite;
             animation-play-state: paused;
-            z-index: 10;
+            z-index: 20;
         }
 
         .cd-player::after {
@@ -82,10 +82,10 @@
 
     <!-- CD 버튼 & 다음곡 버튼 -->
     <div id="cdBtn" class="cd-player" title="클릭해서 BGM 재생/일시정지"></div>
-    <button id="nextBtn" style="position: fixed; top: 105px; right: 26px; background: rgba(0,0,0,0.6); color: white; border: 1px solid white; border-radius: 12px; padding: 4px 10px; cursor: pointer; z-index: 10;">⏭ 다음곡</button>
+    <button id="nextBtn" style="position: fixed; top: 105px; right: 26px; background: rgba(0,0,0,0.6); color: white; border: 1px solid white; border-radius: 12px; padding: 4px 10px; cursor: pointer; z-index: 20;">⏭ 다음곡</button>
 
     <!-- 크롬 차단 방지를 위해 200px 크기에 투명도 0.01로 숨긴 플레이어 -->
-    <div style="position: fixed; top: 25px; right: 25px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none;">
+    <div style="position: fixed; top: 25px; right: 25px; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; z-index: 1;">
         <div id="yt-player"></div>
     </div>
 
@@ -125,4 +125,43 @@
                 },
                 events: {
                     'onError': function(event) {
-                        
+                        alert('유튜브 재생 차단 에러 코드: ' + event.data + '\n다음 곡으로 넘어갑니다.');
+                        player.nextVideo();
+                    }
+                }
+            });
+        }
+
+        document.getElementById('cdBtn').addEventListener('click', function () {
+            // 1. 씨디 회전부터 먼저 전환
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                this.classList.add('playing');
+            } else {
+                this.classList.remove('playing');
+            }
+
+            // 2. 유튜브 플레이어 상태 확인
+            if (!player || typeof player.playVideo !== 'function') {
+                alert('유튜브 플레이어가 아직 로드되지 않았습니다. (광고 차단기 확인 또는 2~3초 후 다시 클릭)');
+                return;
+            }
+
+            if (isPlaying) {
+                player.unMute();
+                player.setVolume(100);
+                player.playVideo();
+            } else {
+                player.pauseVideo();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', function () {
+            if (!player || typeof player.nextVideo !== 'function') return;
+            player.nextVideo();
+            document.getElementById('cdBtn').classList.add('playing');
+            isPlaying = true;
+        });
+    </script>
+</body>
+</html>
